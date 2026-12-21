@@ -17,18 +17,18 @@ export default function FeaturedProducts() {
       <div className="container">
         <div className="section-header-row">
           <div>
-            <p className="eyebrow">From Our Kitchen</p>
+            <p className="eyebrow">What We Serve</p>
             <h2 id="products-title" className="section-title">
               Our Fresh Favourites
             </h2>
             <p className="section-subtitle">
-              Add items straight to your takeaway bag—ready for pickup in
-              Madurai.
+              A glimpse of the homemade South Indian dishes, batter &amp; mixes
+              prepared at our Madurai kitchen.
             </p>
           </div>
 
           <Link className="btn btn-secondary btn-sm" href="/products">
-            View All 14 Items <span aria-hidden="true">→</span>
+            View All {products.length} Items <span aria-hidden="true">→</span>
           </Link>
         </div>
 

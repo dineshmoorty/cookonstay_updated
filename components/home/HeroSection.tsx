@@ -1,6 +1,7 @@
 import Image from "next/image";
 import Link from "next/link";
 import Reveal from "@/components/common/Reveal";
+import { BUSINESS } from "@/data/business";
 
 export default function HeroSection() {
   return (
@@ -22,7 +23,8 @@ export default function HeroSection() {
           <Reveal className="hero-overlay-content">
             <span className="hero-status-pill">
               <span className="topbar-dot" aria-hidden="true" />
-              Open Mon–Sat · 7:30 PM – 10:30 PM · Takeaway Only
+              Serving Madurai Since {BUSINESS.sinceYear} · {BUSINESS.openDays}{" "}
+              {BUSINESS.hours}
             </span>
 
             <p className="eyebrow">A Little Taste of Home</p>
@@ -33,18 +35,18 @@ export default function HeroSection() {
             </h1>
 
             <p className="hero-lead">
-              Fresh South Indian meals, stone-ground batter &amp; homestyle
-              mixes prepared in Madurai. Shop &amp; takeaway open{" "}
-              <strong>Mon–Sat, 7:30 PM – 10:30 PM</strong> (Sunday closed) with
-              Online Payment or Cash on Takeaway (COT).
+              Fresh South Indian tiffin, rice meals, stone-ground batter &amp;
+              homestyle spice mixes prepared in{" "}
+              <strong>Periyar, Madurai</strong>. Counter takeaway (Online Pay
+              &amp; COT) and available on Zomato.
             </p>
 
             <div className="hero-cta-row">
-              <Link className="btn btn-primary" href="/order">
-                Order Takeaway Now <span aria-hidden="true">→</span>
+              <Link className="btn btn-primary" href="/products">
+                Explore What We Serve <span aria-hidden="true">→</span>
               </Link>
-              <Link className="btn btn-secondary" href="/products">
-                Explore Full Menu
+              <Link className="btn btn-secondary" href="/order">
+                Visit &amp; Contact
               </Link>
             </div>
           </Reveal>
@@ -64,13 +66,33 @@ export default function HeroSection() {
                   stroke="currentColor"
                   strokeWidth="1.9"
                 >
+                  <circle cx="12" cy="12" r="9" />
+                  <path d="M12 7v5l3 2" />
+                </svg>
+              </div>
+              <div>
+                <strong>Shop &amp; Takeaway Hours</strong>
+                <span>{BUSINESS.hoursLabel}.</span>
+              </div>
+            </div>
+
+            <div className="strip-item">
+              <div className="strip-icon" aria-hidden="true">
+                <svg
+                  width="18"
+                  height="18"
+                  viewBox="0 0 24 24"
+                  fill="none"
+                  stroke="currentColor"
+                  strokeWidth="1.9"
+                >
                   <path d="M6 7h12l-1 13H7L6 7Z" />
                   <path d="M9 7a3 3 0 0 1 6 0" />
                 </svg>
               </div>
               <div>
-                <strong>Shop &amp; Takeaway Hours</strong>
-                <span>Open Mon–Sat · 7:30 PM – 10:30 PM (Sunday closed).</span>
+                <strong>Takeaway Counter</strong>
+                <span>Online Payment &amp; Cash on Takeaway (COT) accepted.</span>
               </div>
             </div>
 
@@ -84,33 +106,12 @@ export default function HeroSection() {
                   stroke="currentColor"
                   strokeWidth="1.9"
                 >
-                  <rect x="2" y="5" width="20" height="14" rx="3" />
-                  <path d="M2 10h20" />
+                  <path d="M12 21s-7-4.4-9-9.2C1.2 7.8 4.4 4 8.2 4c2 0 3.2 1 3.8 2 .6-1 1.8-2 3.8-2C19.6 4 22.8 7.8 21 11.8 19 16.6 12 21 12 21Z" />
                 </svg>
               </div>
               <div>
-                <strong>Online Payment</strong>
-                <span>Instant UPI &amp; digital checkout before pickup.</span>
-              </div>
-            </div>
-
-            <div className="strip-item">
-              <div className="strip-icon" aria-hidden="true">
-                <svg
-                  width="18"
-                  height="18"
-                  viewBox="0 0 24 24"
-                  fill="none"
-                  stroke="currentColor"
-                  strokeWidth="1.9"
-                >
-                  <circle cx="12" cy="12" r="9" />
-                  <path d="M9 8h6M9 12h6M11 8c2 0 3 1 3 2.5S13 13 11 13l3 4" />
-                </svg>
-              </div>
-              <div>
-                <strong>Cash on Takeaway (COT)</strong>
-                <span>Reserve now and pay in cash when you collect.</span>
+                <strong>Homemade &amp; Certified</strong>
+                <span>FSSAI ({BUSINESS.fssai}) · Fresh small batches.</span>
               </div>
             </div>
 
@@ -129,8 +130,8 @@ export default function HeroSection() {
                 </svg>
               </div>
               <div>
-                <strong>Madurai – 625001</strong>
-                <span>Clean, hygienic home kitchen near the heart of town.</span>
+                <strong>Periyar, Madurai</strong>
+                <span>Serving homestyle taste since {BUSINESS.sinceYear}.</span>
               </div>
             </div>
           </div>

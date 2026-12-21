@@ -1,8 +1,6 @@
 "use client";
 
-import Link from "next/link";
 import { useMemo, useState } from "react";
-import { useCart } from "@/components/cart/CartContext";
 import ProductCard from "@/components/common/ProductCard";
 import {
   PRODUCT_CATEGORIES,
@@ -15,7 +13,6 @@ type FilterValue = "All" | ProductCategory;
 export default function MenuCatalog() {
   const [selectedCategory, setSelectedCategory] = useState<FilterValue>("All");
   const [query, setQuery] = useState("");
-  const { totalItems, subtotal, hydrated, openDrawer } = useCart();
 
   const filteredProducts = useMemo(() => {
     const q = query.trim().toLowerCase();
@@ -40,7 +37,11 @@ export default function MenuCatalog() {
     <section className="section-block">
       <div className="container">
         <div className="menu-toolbar">
-          <div className="filter-pills" role="tablist" aria-label="Menu categories">
+          <div
+            className="filter-pills"
+            role="tablist"
+            aria-label="Menu categories"
+          >
             {(["All", ...PRODUCT_CATEGORIES] as const).map((cat) => (
               <button
                 key={cat}
@@ -81,40 +82,6 @@ export default function MenuCatalog() {
             />
           </div>
         </div>
-
-        {hydrated && totalItems > 0 ? (
-          <div
-            className="checkout-notice"
-            style={{
-              background: "var(--green-soft)",
-              borderColor: "rgba(27, 94, 32, 0.22)",
-              color: "var(--green-dark)",
-            }}
-          >
-            <div>
-              <strong>
-                {totalItems} {totalItems === 1 ? "item" : "items"} in your
-                Takeaway Bag · ₹{subtotal}
-              </strong>
-              <span>
-                Shop &amp; takeaway open Mon–Sat, 7:30 PM – 10:30 PM (Sunday
-                closed) · Pay Online or Cash on Takeaway (COT)
-              </span>
-            </div>
-            <div style={{ display: "flex", gap: 10, flexWrap: "wrap" }}>
-              <button
-                type="button"
-                className="btn btn-secondary btn-sm"
-                onClick={openDrawer}
-              >
-                View Bag
-              </button>
-              <Link href="/order" className="btn btn-primary btn-sm">
-                Checkout Takeaway →
-              </Link>
-            </div>
-          </div>
-        ) : null}
 
         {filteredProducts.length === 0 ? (
           <div className="panel" style={{ textAlign: "center", padding: 40 }}>

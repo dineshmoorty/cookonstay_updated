@@ -8,19 +8,22 @@ export default function OrderCTA() {
       <div className="container">
         <Reveal className="cta-banner">
           <div>
-            <p className="eyebrow">Open {BUSINESS.hoursLabel} · Takeaway Only</p>
-            <h2 id="order-cta-title">Ready to pack your homemade favourites?</h2>
+            <p className="eyebrow">
+              {BUSINESS.hoursLabel} · {BUSINESS.address}
+            </p>
+            <h2 id="order-cta-title">
+              Visit our Madurai kitchen or connect with us.
+            </h2>
             <p>
-              Order fresh takeaway during our{" "}
-              <strong>Mon–Sat, {BUSINESS.hours}</strong> evening window (Sunday
-              closed). Choose <strong>Online Payment</strong> or{" "}
-              <strong>Cash on Takeaway (COT)</strong> at our Periyar, Madurai
-              counter—or order via our official Zomato page.
+              Drop by our Periyar, Madurai takeaway counter between{" "}
+              <strong>{BUSINESS.hours}</strong> (Mon–Sat, Online Pay &amp; Cash
+              on Takeaway accepted), message us on WhatsApp, or order through our
+              Zomato page.
             </p>
           </div>
           <div className="cta-actions">
             <Link className="btn btn-cream" href="/order">
-              Start Takeaway Order <span aria-hidden="true">→</span>
+              Visit &amp; Contact <span aria-hidden="true">→</span>
             </Link>
             <a
               className="btn"

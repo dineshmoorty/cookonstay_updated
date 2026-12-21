@@ -50,9 +50,9 @@ export default function Footer() {
           </Link>
           <p className="footer-tagline">{BUSINESS.tagline}</p>
           <p className="footer-copy">
-            Serving fresh homemade South Indian food in Madurai since{" "}
-            <strong>{BUSINESS.sinceYear}</strong>. Direct website orders are
-            Takeaway Only (Online Pay &amp; Cash on Takeaway / COT).
+            Serving fresh homemade South Indian food in Periyar, Madurai since{" "}
+            <strong>{BUSINESS.sinceYear}</strong>. Counter takeaway (Online
+            Payment &amp; Cash on Takeaway / COT) &amp; available on Zomato.
           </p>
         </div>
 
@@ -79,8 +79,12 @@ export default function Footer() {
         </div>
 
         <div className="footer-col">
-          <h2>Contact &amp; Ordering</h2>
+          <h2>Explore &amp; Contact</h2>
           <ul className="footer-list">
+            <li>
+              <strong>What We Serve</strong>
+              <Link href="/products">Browse All Homemade Items</Link>
+            </li>
             <li>
               <strong>Phone / WhatsApp</strong>
               <a href={BUSINESS.whatsappUrl} target="_blank" rel="noreferrer">
@@ -90,10 +94,6 @@ export default function Footer() {
             <li>
               <strong>Email Support</strong>
               <a href={`mailto:${BUSINESS.email}`}>{BUSINESS.email}</a>
-            </li>
-            <li>
-              <strong>Takeaway Pickup</strong>
-              <Link href="/order">Place Takeaway Order (Online / COT)</Link>
             </li>
             <li>
               <strong>Zomato Partner</strong>
@@ -135,7 +135,7 @@ export default function Footer() {
               fontWeight: 700,
             }}
           >
-            Start Takeaway Order <span aria-hidden="true">↗</span>
+            Visit &amp; Takeaway Info <span aria-hidden="true">↗</span>
           </Link>
         </div>
       </div>

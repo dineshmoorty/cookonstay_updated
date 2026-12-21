@@ -35,8 +35,8 @@ const values = [
     ),
   },
   {
-    title: "Seamless Takeaway Flexibility",
-    copy: "No delivery waits—pre-book your slot and pay Online or via Cash on Takeaway (COT) at pickup.",
+    title: "Counter Takeaway & Zomato",
+    copy: "Visit our Periyar, Madurai takeaway counter (Online Pay & Cash on Takeaway) or find us on Zomato.",
     icon: (
       <svg
         width="20"
@@ -55,10 +55,7 @@ const values = [
 
 export default function WhyCookOnStay() {
   return (
-    <section
-      className="section-block why-band"
-      aria-labelledby="why-title"
-    >
+    <section className="section-block why-band" aria-labelledby="why-title">
       <div className="container">
         <div className="why-grid">
           <Reveal>
@@ -70,9 +67,8 @@ export default function WhyCookOnStay() {
               </em>
             </h2>
             <p className="section-subtitle" style={{ maxWidth: "46ch" }}>
-              We focus on familiar taste, crisp hygiene, and simple takeaway
-              pickup so anyone staying in Madurai can enjoy wholesome homemade
-              food every day.
+              We focus on familiar taste, crisp hygiene, and consistent quality
+              so anyone staying in Madurai can enjoy wholesome homemade food.
             </p>
           </Reveal>
 

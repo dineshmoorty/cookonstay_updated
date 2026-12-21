@@ -4,18 +4,17 @@ import Image from "next/image";
 import Link from "next/link";
 import { usePathname } from "next/navigation";
 import { useEffect, useState } from "react";
-import { useCart } from "@/components/cart/CartContext";
+import { BUSINESS } from "@/data/business";
 
 const navigation = [
   { label: "Home", href: "/" },
-  { label: "Menu", href: "/products" },
+  { label: "What We Serve", href: "/products" },
   { label: "Our Story", href: "/story" },
-  { label: "Takeaway Order", href: "/order" },
+  { label: "Visit & Contact", href: "/order" },
 ];
 
 export default function Header() {
   const pathname = usePathname();
-  const { totalItems, subtotal, hydrated, openDrawer } = useCart();
   const [scrolled, setScrolled] = useState(false);
   const [openForPath, setOpenForPath] = useState<string | null>(null);
   const mobileOpen = openForPath === pathname;
@@ -43,21 +42,17 @@ export default function Header() {
           <div className="topbar-left">
             <span className="topbar-pill">
               <span className="topbar-dot" aria-hidden="true" />
-              Mon–Sat · 7:30 PM – 10:30 PM
+              {BUSINESS.hoursLabel}
             </span>
-            <span>Periyar, Madurai · Since 2022</span>
+            <span>Periyar, Madurai · Since {BUSINESS.sinceYear}</span>
           </div>
           <div className="topbar-right">
-            <a
-              href="https://wa.me/919488270932"
-              target="_blank"
-              rel="noreferrer"
-            >
-              WhatsApp: +91 94882 70932
+            <a href={BUSINESS.whatsappUrl} target="_blank" rel="noreferrer">
+              WhatsApp: {BUSINESS.phoneDisplay}
             </a>
             <span aria-hidden="true">·</span>
             <Link href="/order" style={{ fontWeight: 700, color: "#fde3a7" }}>
-              Online Pay &amp; COT ↗
+              Takeaway · Online Pay &amp; COT ↗
             </Link>
           </div>
         </div>
@@ -78,8 +73,8 @@ export default function Header() {
               />
             </span>
             <span className="brand-text">
-              <span className="brand-name">CookOnStay</span>
-              <span className="brand-sub">It Feels Like Home</span>
+              <span className="brand-name">{BUSINESS.name}</span>
+              <span className="brand-sub">{BUSINESS.tagline}</span>
             </span>
           </Link>
 
@@ -96,35 +91,14 @@ export default function Header() {
           </nav>
 
           <div className="header-actions">
-            <button
-              type="button"
-              className="bag-trigger"
-              onClick={openDrawer}
-              aria-label={`Open takeaway bag with ${hydrated ? totalItems : 0} items`}
+            <a
+              className="btn btn-primary btn-sm header-order-btn"
+              href={BUSINESS.zomatoUrl}
+              target="_blank"
+              rel="noreferrer"
             >
-              <svg
-                width="17"
-                height="17"
-                viewBox="0 0 24 24"
-                fill="none"
-                stroke="currentColor"
-                strokeWidth="2"
-                strokeLinecap="round"
-                strokeLinejoin="round"
-                aria-hidden="true"
-              >
-                <path d="M6 7h12l-1 13H7L6 7Z" />
-                <path d="M9 7a3 3 0 0 1 6 0" />
-              </svg>
-              <span>
-                {hydrated && totalItems > 0 ? `₹${subtotal}` : "Bag"}
-              </span>
-              <span className="bag-count">{hydrated ? totalItems : 0}</span>
-            </button>
-
-            <Link className="btn btn-primary btn-sm header-order-btn" href="/order">
-              Order Takeaway
-            </Link>
+              Order on Zomato ↗
+            </a>
 
             <button
               type="button"
@@ -166,9 +140,11 @@ export default function Header() {
             <div className="mobile-drawer-header">
               <div className="brand-text">
                 <span className="brand-name" style={{ fontSize: 19 }}>
-                  CookOnStay
+                  {BUSINESS.name}
                 </span>
-                <span className="brand-sub">Takeaway Only · Madurai</span>
+                <span className="brand-sub">
+                  Serving Madurai Since {BUSINESS.sinceYear}
+                </span>
               </div>
               <button
                 type="button"
@@ -196,6 +172,15 @@ export default function Header() {
               ))}
             </div>
 
+            <a
+              href={BUSINESS.zomatoUrl}
+              target="_blank"
+              rel="noreferrer"
+              className="btn btn-primary btn-sm"
+            >
+              Order on Zomato ↗
+            </a>
+
             <div
               style={{
                 marginTop: "auto",
@@ -207,12 +192,17 @@ export default function Header() {
                 color: "var(--ink-muted)",
               }}
             >
-              <strong style={{ display: "block", color: "var(--maroon)", marginBottom: 4 }}>
-                Takeaway Only · Mon–Sat, 7:30 PM – 10:30 PM
+              <strong
+                style={{
+                  display: "block",
+                  color: "var(--maroon)",
+                  marginBottom: 4,
+                }}
+              >
+                {BUSINESS.hoursLabel}
               </strong>
-              Shop &amp; takeaway pickup open Monday to Saturday from 7:30 PM to
-              10:30 PM in Periyar, Madurai (Sunday closed). Online Payment &amp;
-              Cash on Takeaway (COT) accepted.
+              Periyar, Madurai – 625001. Takeaway counter accepts Online Payment
+              &amp; Cash on Takeaway (COT).
             </div>
           </nav>
         </>
